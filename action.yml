@@ -1,0 +1,31 @@
+name: 'Image Dimensions Audit'
+description: 'Audit the images on a deployed URL for oversized images and optionally fail the build on regressions.'
+branding:
+  icon: 'image'
+  color: 'blue'
+inputs:
+  url:
+    description: 'URL(s) to audit (space-separated for multiple).'
+    required: true
+  threshold:
+    description: 'Area-overshoot ratio that counts as oversized (default 4 ≈ 2x per dimension).'
+    required: false
+    default: '4'
+  max-oversized:
+    description: 'Fail the job if any URL has more than this many oversized images. Leave empty to never fail.'
+    required: false
+    default: ''
+  api-base:
+    description: 'Override the scan API base.'
+    required: false
+    default: 'https://imagedimensions.com'
+runs:
+  using: 'composite'
+  steps:
+    - shell: bash
+      run: |
+        ARGS="${{ inputs.url }} --threshold ${{ inputs.threshold }} --api-base ${{ inputs.api-base }}"
+        if [ -n "${{ inputs.max-oversized }}" ]; then
+          ARGS="$ARGS --max-oversized ${{ inputs.max-oversized }}"
+        fi
+        npx -y imagedimensions-cli@latest $ARGS

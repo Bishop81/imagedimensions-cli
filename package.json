@@ -1,0 +1,42 @@
+{
+  "name": "imagedimensions-cli",
+  "version": "0.1.0",
+  "description": "Audit the images on any web page from the command line — find oversized images (downloaded much larger than displayed) and fail CI on regressions. Powered by imagedimensions.com.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "imagedimensions": "src/index.js"
+  },
+  "files": [
+    "src",
+    "action.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "smoke": "node src/smoke.js"
+  },
+  "keywords": [
+    "image",
+    "images",
+    "oversized-images",
+    "image-optimization",
+    "web-performance",
+    "core-web-vitals",
+    "lcp",
+    "cli",
+    "ci",
+    "lighthouse",
+    "audit"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://imagedimensions.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bishop81/imagedimensions-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Bishop81/imagedimensions-cli/issues"
+  }
+}
