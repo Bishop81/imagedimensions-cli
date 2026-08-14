@@ -35,7 +35,16 @@ export function isVisible(img) {
 }
 
 // Returns a normalized analysis of one scan's image list.
-// `oversizedThreshold` is the area-overshoot ratio above which an image counts as oversized.
+// `oversizedThreshold` is the area-overshoot ratio ABOVE WHICH an image counts as oversized.
+// 4x area is exactly 2x per side — the textbook retina allowance — so the comparison is strictly
+// greater than, not >=. Using >= counted a perfectly-served 2x retina image as oversized, which
+// matters more here than anywhere else: `--max-oversized 0` is documented as a CI gate, so the bug
+// could fail a build for doing the right thing. Corrected 2026-08-14, in step with the site and
+// the MCP server.
+//
+// Caveat: this compares against rendered CSS pixels as reported by the scanner, which renders
+// headless at devicePixelRatio 1, so a retina image still reads ~4x. Raise --threshold if you
+// serve above 2x.
 // 4 ≈ 2x in each dimension, which already exceeds a 2x-retina allowance.
 export function analyzeImages(images, { oversizedThreshold = 4 } = {}) {
   const visible = images.filter(isVisible);
@@ -44,7 +53,7 @@ export function analyzeImages(images, { oversizedThreshold = 4 } = {}) {
     .filter((x) => x.ratio !== null);
 
   const oversized = measurable
-    .filter((x) => x.ratio >= oversizedThreshold)
+    .filter((x) => x.ratio > oversizedThreshold)
     .sort((a, b) => b.ratio - a.ratio)
     .map((x) => {
       const img = x.img;

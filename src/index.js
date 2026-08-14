@@ -9,7 +9,8 @@ Usage:
   imagedimensions <url> [<url> ...] [options]
 
 Options:
-  --threshold <n>      Area-overshoot ratio that counts as "oversized". Default 4 (≈2x per dimension).
+  --threshold <n>      Count an image oversized ABOVE this area-overshoot ratio. Default 4,
+                       which is exactly 2x per side, so correct retina serving is not counted.
   --max-oversized <n>  Exit with code 1 if any URL has more than n oversized images. Default: never fail.
   --top <n>            Show at most n oversized images per URL in human output. Default 10.
   --json               Output machine-readable JSON instead of a text report.

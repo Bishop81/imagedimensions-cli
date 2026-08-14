@@ -1,7 +1,7 @@
 {
   "name": "imagedimensions-cli",
-  "version": "0.1.0",
-  "description": "Audit the images on any web page from the command line — find oversized images (downloaded much larger than displayed) and fail CI on regressions. Powered by imagedimensions.com.",
+  "version": "0.1.1",
+  "description": "Audit the images on any web page from the command line \u2014 find oversized images (downloaded much larger than displayed) and fail CI on regressions. Powered by imagedimensions.com.",
   "license": "MIT",
   "type": "module",
   "bin": {
